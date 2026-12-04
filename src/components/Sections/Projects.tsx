@@ -194,16 +194,17 @@ const Projects = () => {
       ref={elementRef}
       className="relative min-h-screen py-16 px-4 sm:px-6 lg:px-8"
     >
-      <div className="absolute inset-0 bg-gradient-radial from-white/5 via-transparent to-transparent" />
-      
       <div className="max-w-7xl mx-auto relative">
         <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
-            {t('projects.title')} <span className="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">{t('projects.title.highlight')}</span>
+          <h2 
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4"
+            style={{ fontFamily: 'var(--font-display)', lineHeight: '1.1', letterSpacing: '-0.02em' }}
+          >
+            {t('projects.title')} <span className="text-white/80">{t('projects.title.highlight')}</span>
           </h2>
-          <div className="h-1 w-32 bg-gradient-to-r from-white via-gray-300 to-gray-500 rounded-full mx-auto mb-6" />
-          <p className="text-gray-300 text-base sm:text-lg lg:text-xl max-w-3xl mx-auto leading-relaxed">
-            {t('projects.subtitle.impact')} <strong className="text-white">{t('projects.subtitle.qa')}</strong>, <strong className="text-white">{t('projects.subtitle.sdet')}</strong> {t('projects.subtitle.outro')}
+          <div className="h-0.5 w-16 bg-white/30 mx-auto mb-6" />
+          <p className="text-white/70 text-base sm:text-lg max-w-2xl mx-auto" style={{ lineHeight: '1.6', maxWidth: '60ch' }}>
+            {t('projects.subtitle.impact')} <strong className="text-white font-medium">{t('projects.subtitle.qa')}</strong>, <strong className="text-white font-medium">{t('projects.subtitle.sdet')}</strong> {t('projects.subtitle.outro')}
           </p>
         </div>
 
@@ -225,11 +226,14 @@ const Projects = () => {
         {otherProjects.length > 0 && (
           <>
             <div className="text-center mb-12">
-              <h3 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                {t('projects.other')} <span className="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">{t('projects.other.highlight')}</span>
+              <h3 
+                className="text-2xl sm:text-3xl font-semibold text-white mb-3"
+                style={{ fontFamily: 'var(--font-display)' }}
+              >
+                {t('projects.other')} <span className="text-white/70">{t('projects.other.highlight')}</span>
               </h3>
-              <div className="h-1 w-24 bg-gradient-to-r from-white/50 via-gray-300/50 to-gray-500/50 rounded-full mx-auto mb-4" />
-              <p className="text-gray-400 text-sm sm:text-base">
+              <div className="h-px w-12 bg-white/20 mx-auto mb-3" />
+              <p className="text-white/60 text-sm sm:text-base">
                 {t('projects.other.subtitle')}
               </p>
             </div>

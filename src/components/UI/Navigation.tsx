@@ -64,9 +64,9 @@ const Navigation = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         isScrolled
-          ? 'bg-gray-900/95 backdrop-blur-xl shadow-lg shadow-white/5 border-b border-white/10'
+          ? 'bg-black/80 backdrop-blur-md border-b border-white/10'
           : 'bg-transparent'
       }`}
     >
@@ -75,7 +75,8 @@ const Navigation = () => {
           <div className="flex-shrink-0">
             <button
               onClick={() => scrollToSection('hero')}
-              className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent hover:from-gray-100 hover:via-gray-300 hover:to-gray-500 transition-all"
+              className="text-lg sm:text-xl font-semibold text-white hover:text-white/80 transition-colors"
+              style={{ fontFamily: 'var(--font-display)' }}
             >
               Pedro Augusto
             </button>
@@ -87,10 +88,10 @@ const Navigation = () => {
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                  className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all ${
                     activeSection === item.id
-                      ? 'bg-gradient-to-r from-white/20 via-gray-400/20 to-gray-600/20 text-white border border-white/30'
-                      : 'text-gray-300 hover:text-white hover:bg-white/10'
+                      ? 'bg-white/10 text-white border border-white/20'
+                      : 'text-white/70 hover:text-white hover:bg-white/5'
                   }`}
                 >
                   {item.label}
@@ -106,7 +107,7 @@ const Navigation = () => {
             <LanguageToggle />
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-gray-300 hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors"
+              className="text-white/70 hover:text-white p-2 rounded-md hover:bg-white/5 transition-colors"
               aria-label="Toggle menu"
             >
               <svg
@@ -137,16 +138,16 @@ const Navigation = () => {
       </div>
 
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-gray-900/98 backdrop-blur-xl border-t border-white/10 shadow-lg">
-          <div className="px-4 pt-3 pb-4 space-y-2">
+        <div className="md:hidden bg-black/90 backdrop-blur-md border-t border-white/10">
+          <div className="px-4 pt-3 pb-4 space-y-1">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className={`block px-5 py-3.5 rounded-xl text-base font-medium w-full text-left transition-all ${
+                className={`block px-4 py-2.5 rounded-lg text-sm font-medium w-full text-left transition-all ${
                   activeSection === item.id
-                    ? 'bg-gradient-to-r from-white/20 via-gray-400/20 to-gray-600/20 text-white border border-white/30'
-                    : 'text-gray-300 hover:text-white hover:bg-white/10'
+                    ? 'bg-white/10 text-white border border-white/20'
+                    : 'text-white/70 hover:text-white hover:bg-white/5'
                 }`}
               >
                 {item.label}
