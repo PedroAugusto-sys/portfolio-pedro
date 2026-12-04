@@ -125,7 +125,7 @@ const About = () => {
               <div className="relative w-40 h-40 sm:w-48 sm:h-48">
                 <div className="relative w-full h-full rounded-2xl overflow-hidden border border-white/20">
                   <img
-                    src="/images/face.png"
+                    src="/images/face.webp"
                     alt="Pedro Augusto - Engenheiro de Software"
                     className="w-full h-full object-cover grayscale"
                   />
