@@ -150,11 +150,14 @@ const Contact = () => {
     >
       <div ref={contentRef} className="max-w-7xl mx-auto relative">
         <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
-            {t('contact.title')} <span className="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">{t('contact.title.highlight')}</span>
+          <h2 
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4"
+            style={{ fontFamily: 'var(--font-display)', lineHeight: '1.1', letterSpacing: '-0.02em' }}
+          >
+            {t('contact.title')} <span className="text-white/80">{t('contact.title.highlight')}</span>
           </h2>
-          <div className="h-1 w-32 bg-gradient-to-r from-white via-gray-300 to-gray-500 rounded-full mx-auto mb-6" />
-          <p className="text-gray-300 text-base sm:text-lg lg:text-xl max-w-3xl mx-auto leading-relaxed">
+          <div className="h-0.5 w-16 bg-white/30 mx-auto mb-6" />
+          <p className="text-white/70 text-base sm:text-lg max-w-2xl mx-auto" style={{ lineHeight: '1.6' }}>
             {t('contact.subtitle')}
           </p>
         </div>
@@ -166,40 +169,33 @@ const Contact = () => {
               href={contact.href}
               target={contact.id !== 'email' ? '_blank' : undefined}
               rel={contact.id !== 'email' ? 'noopener noreferrer' : undefined}
-              className="contact-card group relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm border border-white/30 rounded-2xl p-6 sm:p-8 hover:border-white/60 hover:shadow-lg hover:shadow-white/20 transition-all duration-300 transform hover:scale-105 hover:-translate-y-2"
+              className="contact-card group relative bg-white/5 border border-white/10 rounded-lg p-6 hover:border-white/20 hover:bg-white/[0.07] transition-all duration-200"
             >
-              <div className="flex flex-col items-center text-center space-y-4">
-                <div className="contact-icon text-white group-hover:text-gray-300 transition-colors duration-300">
+              <div className="flex flex-col items-center text-center space-y-3">
+                <div className="contact-icon text-white/80 group-hover:text-white transition-colors duration-200">
                   {contact.icon}
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-white mb-2 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-white group-hover:via-gray-200 group-hover:to-gray-400 group-hover:bg-clip-text transition-all">
+                  <h3 className="text-base font-semibold text-white mb-1" style={{ fontFamily: 'var(--font-display)' }}>
                     {contact.label}
                   </h3>
-                  <p className="text-gray-400 text-sm group-hover:text-gray-300 transition-colors">
+                  <p className="text-white/60 text-xs">
                     {contact.value}
                   </p>
                 </div>
               </div>
-              
-              <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-r from-white/0 via-white/10 to-gray-400/10 blur-xl" />
             </a>
           ))}
         </div>
 
         <footer className="text-center border-t border-white/10 pt-8">
-          <p className="text-gray-400 text-sm">
-            {t('contact.footer')} <span className="text-white font-medium">{t('contact.footer.name')}</span>{t('contact.footer.rights')}
+          <p className="text-white/50 text-xs">
+            {t('contact.footer')} <span className="text-white/70 font-medium">{t('contact.footer.name')}</span>{t('contact.footer.rights')}
           </p>
-          <p className="text-gray-500 text-xs mt-2">
+          <p className="text-white/40 text-xs mt-1.5">
             Desenvolvido com React, TypeScript, Three.js, GSAP e Tailwind CSS
           </p>
         </footer>
-
-        <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none -z-10">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gray-400/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
-        </div>
       </div>
     </section>
   )

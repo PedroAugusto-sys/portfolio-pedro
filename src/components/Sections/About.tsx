@@ -99,33 +99,33 @@ const About = () => {
       ref={elementRef}
       className="relative min-h-screen py-12 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
-      <div className="absolute inset-0 bg-gradient-radial from-white/5 via-transparent to-transparent" />
-      
       <div className="max-w-7xl mx-auto relative">
         <div className="max-w-4xl mx-auto">
           <div ref={contentRef} className="space-y-8 relative z-10">
             <div className="animate-on-scroll">
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
-                {t('about.title')} <span className="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">{t('about.title.highlight')}</span>
+              <h2 
+                className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4"
+                style={{ fontFamily: 'var(--font-display)', lineHeight: '1.1', letterSpacing: '-0.02em' }}
+              >
+                {t('about.title')} <span className="text-white/80">{t('about.title.highlight')}</span>
               </h2>
-              <div className="h-1 w-24 bg-gradient-to-r from-white via-gray-300 to-gray-500 rounded-full" />
+              <div className="h-0.5 w-16 bg-white/30" />
             </div>
 
-            <div className="animate-on-scroll space-y-5 text-gray-300 text-base sm:text-lg leading-relaxed">
+            <div className="animate-on-scroll space-y-4 text-white/70 text-base sm:text-lg" style={{ lineHeight: '1.6', maxWidth: '65ch' }}>
               <p>
-                {t('about.intro')} <strong className="text-white">{t('about.experience')}</strong> {t('about.company')}
+                {t('about.intro')} <strong className="text-white font-medium">{t('about.experience')}</strong> {t('about.company')}
               </p>
               <p>
-                {t('about.skills.intro')} <strong className="text-white">{t('about.skills.list')}</strong> {t('about.skills.outro')}
+                {t('about.skills.intro')} <strong className="text-white font-medium">{t('about.skills.list')}</strong> {t('about.skills.outro')}
               </p>
             </div>
 
             <div className="animate-on-scroll flex justify-center mb-8">
-              <div className="relative w-48 h-48 sm:w-56 sm:h-56">
-                <div className="absolute inset-0 bg-gradient-to-br from-white via-gray-300 to-gray-500 rounded-full blur-xl opacity-40" />
-                <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-white/30 shadow-2xl">
+              <div className="relative w-40 h-40 sm:w-48 sm:h-48">
+                <div className="relative w-full h-full rounded-2xl overflow-hidden border border-white/20">
                   <img
-                    src="/images/face.png"
+                    src="/images/face.webp"
                     alt="Pedro Augusto - Engenheiro de Software"
                     className="w-full h-full object-cover"
                   />
@@ -134,24 +134,26 @@ const About = () => {
             </div>
 
             <div className="animate-on-scroll space-y-8" ref={skillsRef}>
-              <div className="flex items-center gap-3 mb-8">
-                <h3 className="text-2xl sm:text-3xl font-bold text-white">
+              <div className="flex items-center gap-3 mb-6">
+                <h3 
+                  className="text-xl sm:text-2xl font-semibold text-white"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
                   {t('about.skills.qa')}
                 </h3>
-                <div className="h-1 flex-1 bg-gradient-to-r from-white/30 via-gray-400/30 to-transparent rounded-full" />
+                <div className="h-px flex-1 bg-white/10" />
               </div>
-              <div className="space-y-8">
+              <div className="space-y-6">
                 {Object.entries(skillsGroups).map(([category, skills]) => (
-                  <div key={category} className="space-y-4">
-                    <h4 className="text-white/90 font-semibold text-base uppercase tracking-wider flex items-center gap-2">
-                      <span className="w-2 h-2 bg-white rounded-full" />
+                  <div key={category} className="space-y-3">
+                    <h4 className="text-white/60 font-medium text-xs uppercase tracking-wider">
                       {category}
                     </h4>
-                    <div className="flex flex-wrap gap-3">
+                    <div className="flex flex-wrap gap-2">
                       {skills.map((skill) => (
                         <span
                           key={skill}
-                          className="skill-chip px-4 py-2.5 bg-gradient-to-br from-white/20 via-gray-400/20 to-gray-600/20 text-white rounded-lg font-medium text-sm border border-white/20 backdrop-blur-sm hover:border-white/40 hover:from-white/25 hover:via-gray-400/25 hover:to-gray-600/25 transition-all duration-200 cursor-default"
+                          className="skill-chip px-3 py-1.5 bg-white/5 text-white/90 rounded-md text-sm border border-white/10 hover:border-white/20 hover:bg-white/10 transition-all duration-200 cursor-default"
                         >
                           {skill}
                         </span>

@@ -358,15 +358,12 @@ const Hero = () => {
       ref={heroRef}
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
-      <div className="absolute inset-0 bg-gradient-radial from-white/5 via-transparent to-transparent" />
-      <div className="absolute inset-0 bg-gradient-radial from-gray-400/5 via-transparent to-transparent" />
-      
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
           <div className="space-y-6 lg:space-y-8 order-2 lg:order-1 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-white/10 to-gray-400/10 border border-white/30 backdrop-blur-sm">
-              <div className="w-2 h-2 rounded-full bg-white animate-pulse shadow-lg shadow-white/50" />
-              <span className="text-sm font-medium bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-white/5 border border-white/10">
+              <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
+              <span className="text-xs font-medium text-white/70 tracking-wide uppercase">
                 {t('hero.available')}
               </span>
             </div>
@@ -374,13 +371,14 @@ const Hero = () => {
             <div>
               <h1
                 ref={titleRef}
-                className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight mb-4"
+                className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-3"
+                style={{ fontFamily: 'var(--font-display)', lineHeight: '1.1', letterSpacing: '-0.02em' }}
               >
                 {greeting}
                 {showNameAnimation && (
                   <>
                     {' '}
-                    <span className="bg-gradient-to-r from-white via-gray-200 to-gray-300 bg-clip-text text-transparent">
+                    <span className="text-white">
                       {typedName}
                       <span className="inline-block w-0.5 h-[0.9em] bg-white animate-pulse ml-1" />
                     </span>
@@ -390,17 +388,18 @@ const Hero = () => {
                 <span className="inline-block w-0.5 h-[0.9em] bg-white animate-pulse ml-1" />
               )}
               </h1>
-              <div className="text-xl sm:text-2xl lg:text-3xl font-semibold bg-gradient-to-r from-gray-200 to-gray-400 bg-clip-text text-transparent mb-2">
+              <div className="text-lg sm:text-xl lg:text-2xl font-medium text-white/80 mb-2">
                 {t('hero.fullName')}
               </div>
-              <div className="text-base sm:text-lg text-gray-400/70 font-medium">
+              <div className="text-sm sm:text-base text-white/50 font-normal tracking-wide">
                 {t('hero.role1')} • {t('hero.role2')} • {t('hero.role3')}
               </div>
             </div>
             
             <p
               ref={subtitleRef}
-              className="text-base sm:text-lg lg:text-xl text-gray-300 leading-relaxed max-w-xl mx-auto lg:mx-0"
+              className="text-base sm:text-lg text-white/70 max-w-lg mx-auto lg:mx-0"
+              style={{ lineHeight: '1.6', maxWidth: '50ch' }}
             >
               {t('hero.description')}
             </p>
@@ -418,7 +417,7 @@ const Hero = () => {
                 onTouchStart={(e) => {
                   e.stopPropagation()
                 }}
-                className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-white via-gray-200 to-gray-300 text-black rounded-xl font-semibold hover:from-gray-100 hover:via-gray-300 hover:to-gray-400 transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-white/25 hover:shadow-xl hover:shadow-white/40"
+                className="w-full sm:w-auto px-6 py-3 bg-white text-black rounded-lg font-medium hover:bg-white/90 transition-colors"
                 style={{ WebkitTapHighlightColor: 'transparent' }}
               >
                 {t('hero.cta.projects')}
@@ -432,7 +431,7 @@ const Hero = () => {
                 onTouchStart={(e) => {
                   e.stopPropagation()
                 }}
-                className="w-full sm:w-auto px-8 py-3.5 border-2 border-white/30 text-white rounded-xl font-semibold hover:border-white/60 hover:bg-white/10 backdrop-blur-sm transition-all"
+                className="w-full sm:w-auto px-6 py-3 border border-white/20 text-white rounded-lg font-medium hover:border-white/40 hover:bg-white/5 transition-all"
                 style={{ WebkitTapHighlightColor: 'transparent' }}
               >
                 {t('hero.cta.contact')}
@@ -441,7 +440,6 @@ const Hero = () => {
           </div>
 
           <div className="relative h-[500px] sm:h-[600px] lg:h-[700px] xl:h-[800px] w-full flex items-center justify-center order-1 lg:order-2">
-            <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-gray-400/10 to-gray-600/10 rounded-3xl blur-3xl" />
             <div 
               ref={canvasContainerRef}
               className="relative h-full w-full grayscale"

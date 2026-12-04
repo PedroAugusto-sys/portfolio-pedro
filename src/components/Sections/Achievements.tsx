@@ -159,11 +159,14 @@ const Achievements = () => {
       <div className="max-w-6xl mx-auto">
         {/* Título */}
         <div className="text-center mb-12 animate-on-scroll">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
-            {t('achievements.title')} <span className="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">{t('achievements.title.highlight')}</span>
+          <h2 
+            className="text-4xl sm:text-5xl font-bold text-white mb-3"
+            style={{ fontFamily: 'var(--font-display)', lineHeight: '1.1', letterSpacing: '-0.02em' }}
+          >
+            {t('achievements.title')} <span className="text-white/80">{t('achievements.title.highlight')}</span>
           </h2>
-          <div className="h-1 w-24 bg-gradient-to-r from-white via-gray-300 to-gray-500 rounded-full mx-auto mb-4" />
-          <p className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto">
+          <div className="h-0.5 w-16 bg-white/30 mx-auto mb-4" />
+          <p className="text-white/60 text-base sm:text-lg max-w-2xl mx-auto" style={{ lineHeight: '1.6' }}>
             {t('achievements.subtitle')}
           </p>
         </div>
@@ -177,19 +180,18 @@ const Achievements = () => {
                 ref={(el) => {
                   statsRefs.current[index] = el
                 }}
-                className="bg-gradient-to-br from-gray-900/90 to-gray-800/90 backdrop-blur-sm border border-white/20 rounded-xl p-6 text-center animate-on-scroll 
-                           transition-all duration-300 ease-out
-                           hover:scale-105 hover:border-white/40 hover:shadow-lg hover:shadow-white/20
+                className="bg-white/5 border border-white/10 rounded-lg p-6 text-center animate-on-scroll 
+                           transition-all duration-200 ease-out
+                           hover:border-white/20 hover:bg-white/[0.07]
                            cursor-pointer group"
               >
-                <div className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent mb-2
-                              transition-all duration-300 
-                              group-hover:scale-110">
+                <div 
+                  className="text-3xl sm:text-4xl font-bold text-white mb-2"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
                   {displayValues[index]}{stat.value.replace(/\d+/g, '')}
                 </div>
-                <div className="text-gray-400 text-sm md:text-base
-                              transition-colors duration-300 
-                              group-hover:text-gray-300">
+                <div className="text-white/60 text-sm">
                   {stat.label}
                 </div>
               </div>
@@ -202,26 +204,24 @@ const Achievements = () => {
           {achievements.map((achievement, index) => (
             <div
               key={achievement.id}
-              className="flex gap-6 animate-on-scroll group cursor-pointer transition-all duration-300 ease-out hover:translate-x-2"
+              className="flex gap-5 animate-on-scroll group transition-all duration-200 ease-out"
             >
               <div className="flex-shrink-0">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-white to-gray-400 flex items-center justify-center text-black font-bold
-                              transition-all duration-300 ease-out
-                              group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-white/50">
+                <div className="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white/80 font-semibold text-sm">
                   {index + 1}
                 </div>
                 {index < achievements.length - 1 && (
-                  <div className="w-0.5 h-full bg-gray-700 mx-auto mt-2 transition-colors duration-300 group-hover:bg-white/50" />
+                  <div className="w-px h-full bg-white/10 mx-auto mt-2" />
                 )}
               </div>
-              <div className="flex-1 pb-6 p-4 rounded-lg transition-all duration-300 ease-out hover:bg-gray-900/50 hover:shadow-lg">
-                <div className="text-white text-sm font-semibold mb-1 transition-all duration-300 group-hover:text-gray-300">
+              <div className="flex-1 pb-6">
+                <div className="text-white/50 text-xs font-medium mb-1 tracking-wide uppercase">
                   {achievement.year}
                 </div>
-                <h3 className="text-xl font-bold text-white mb-2 transition-all duration-300 group-hover:text-gray-200">
+                <h3 className="text-lg font-semibold text-white mb-1.5" style={{ fontFamily: 'var(--font-display)' }}>
                   {achievement.title}
                 </h3>
-                <p className="text-gray-400 transition-colors duration-300 group-hover:text-gray-300">
+                <p className="text-white/60 text-sm" style={{ lineHeight: '1.6' }}>
                   {achievement.description}
                 </p>
               </div>
