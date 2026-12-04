@@ -9,10 +9,10 @@ import GlobalBackground3D from './components/ThreeJS/GlobalBackground3D'
 import { generateStructuredData } from './utils/seo'
 import { LanguageProvider } from './contexts/LanguageContext'
 
-const Hero = lazy(() => import('./components/Sections/Hero'))
+const Hero = lazy(() => import('./components/Sections/HeroNew'))
 const About = lazy(() => import('./components/Sections/About'))
-const Projects = lazy(() => import('./components/Sections/Projects'))
-const Achievements = lazy(() => import('./components/Sections/Achievements'))
+const Projects = lazy(() => import('./components/Sections/ProjectsNew'))
+const Achievements = lazy(() => import('./components/Sections/AchievementsNew'))
 const Contact = lazy(() => import('./components/Sections/Contact'))
 
 function App() {

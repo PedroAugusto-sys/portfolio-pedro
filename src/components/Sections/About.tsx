@@ -127,7 +127,7 @@ const About = () => {
                   <img
                     src="/images/face.webp"
                     alt="Pedro Augusto - Engenheiro de Software"
-                    className="w-full h-full object-cover grayscale"
+                    className="w-full h-full object-cover"
                   />
                 </div>
               </div>
